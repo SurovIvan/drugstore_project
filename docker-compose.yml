@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: pharmacy-db
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # 001_init.sql — схема, индексы, триггеры, VIEW и т.д.
+      - ./migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+      # 002_init.sql — только заполнение БД данными
+      - ./migrations/002_init.sql:/docker-entrypoint-initdb.d/002_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: pharmacy-app
+    ports:
+      - "8080:8080"
+    environment:
+      - DATABASE_URL=host=db user=${DB_USER} password=${DB_PASSWORD} dbname=${DB_NAME} port=5432 sslmode=disable
+      - PORT=8080
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  db_data:
