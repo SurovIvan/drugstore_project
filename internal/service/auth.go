@@ -69,7 +69,7 @@ func (s *AuthService) Login(email, password string) (string, error) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id":     user.ID,
 		"role_id":     user.RoleID,
-		"pharmacy_id": user.PharmacyID, // добавили
+		"pharmacy_id": user.PharmacyID,
 		"exp":         time.Now().Add(24 * time.Hour).Unix(),
 	})
 

@@ -16,6 +16,7 @@ type Handler struct {
 	PharmacyReviewHandler *PharmacyReviewHandler
 	StockHandler          *StockHandler
 	PrescriptionHandler   *PrescriptionHandler
+	ImportHandler         *ImportHandler
 }
 
 func NewHandler(service *service.Service) *Handler {
@@ -27,6 +28,7 @@ func NewHandler(service *service.Service) *Handler {
 		PharmacyReviewHandler: NewPharmacyReviewHandler(service.PharmacyReviewService),
 		StockHandler:          NewStockHandler(service.StockService),
 		PrescriptionHandler:   NewPrescriptionHandler(service.PrescriptionService),
+		ImportHandler:         NewImportHandler(service.ImportService),
 	}
 }
 
@@ -61,6 +63,7 @@ func (h *Handler) InitRoutes() *gin.Engine {
 	operator.GET("/stock", h.StockHandler.GetOperatorStock)
 	operator.POST("/stock", h.StockHandler.CreateOperatorStock)
 	operator.PATCH("/stock/:id", h.StockHandler.UpdateOperatorStock)
+	operator.POST("/import/products", h.ImportHandler.ImportProducts)
 
 	return router
 }

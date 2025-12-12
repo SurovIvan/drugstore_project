@@ -4,6 +4,7 @@ package repository
 import (
 	"database/sql"
 	"github.com/SurovIvan/drustore_project/internal/dto"
+	"github.com/SurovIvan/drustore_project/internal/models"
 	"gorm.io/gorm"
 	"strings"
 )
@@ -110,4 +111,22 @@ func (r *ProductRepository) Search(name, category string) ([]dto.ProductResponse
 		result = append(result, *p)
 	}
 	return result, nil
+}
+
+func (r *ProductRepository) BatchCreate(products []models.Product) error {
+	result := r.db.CreateInBatches(products, 100)
+	return result.Error
+}
+
+func (r *ProductRepository) GetCategoryMapHelper() (map[string]uint, error) {
+	var categories []models.Category
+	if err := r.db.Find(&categories).Error; err != nil {
+		return nil, err
+	}
+
+	catMap := make(map[string]uint)
+	for _, c := range categories {
+		catMap[c.Name] = c.ID
+	}
+	return catMap, nil
 }

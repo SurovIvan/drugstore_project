@@ -9,6 +9,7 @@ type Service struct {
 	PharmacyReviewService *PharmacyReviewService
 	StockService          *StockService
 	PrescriptionService   *PrescriptionService
+	ImportService         *ImportService
 }
 
 func NewService(repos *repository.Repository) *Service {
@@ -19,5 +20,6 @@ func NewService(repos *repository.Repository) *Service {
 		PharmacyReviewService: NewPharmacyReviewService(repos.PharmacyReview),
 		StockService:          NewStockService(repos.Stock),
 		PrescriptionService:   NewPrescriptionService(repos.Prescription),
+		ImportService:         NewImportService(repos.Product),
 	}
 }

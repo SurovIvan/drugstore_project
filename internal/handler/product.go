@@ -1,4 +1,3 @@
-// internal/handler/product.go
 package handler
 
 import (
@@ -17,7 +16,7 @@ func NewProductHandler(productService *service.ProductService) *ProductHandler {
 	}
 }
 
-// SearchProducts godoc
+// Search godoc
 // @Summary Поиск лекарств по названию и категории
 // @Tags customer
 // @Produce json
